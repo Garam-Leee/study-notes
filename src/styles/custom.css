@@ -1,9 +1,46 @@
-:root {--sl-content-width:51rem;--sl-color-accent-low:#d9f2e5;--sl-color-accent:#176b4e;--sl-color-accent-high:#0d5637;}
-:root[data-theme='dark'] {--sl-color-accent-low:#14392d;--sl-color-accent:#89dcb4;--sl-color-accent-high:#d5f7e5;}
-.sl-markdown-content {line-height:1.85;}
-.sl-markdown-content h2 {border-bottom:1px solid var(--sl-color-gray-5);padding-bottom:.55rem;margin-top:2.6rem;}
-.note-panel {border:1px solid var(--sl-color-gray-5);border-radius:14px;padding:1.1rem;margin-block:1.15rem;background:var(--sl-color-bg);}
-.note-panel svg {width:100%;height:auto;max-height:370px;}
-.note-tag {display:inline-block;background:var(--sl-color-accent-low);color:var(--sl-color-accent-high);padding:.18rem .55rem;border-radius:6px;font-size:.8rem;font-weight:700;}
-.note-caption {text-align:center;color:var(--sl-color-gray-3);font-size:.85rem;margin-top:.4rem;}
-.note-panel input {accent-color:#176b4e;}
+:root {
+  --sl-content-width: 48rem;
+  --sl-sidebar-width: 15rem;
+  --sl-color-accent-low: #e6fcf5;
+  --sl-color-accent: #087f5b;
+  --sl-color-accent-high: #087f5b;
+  --sl-font: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+}
+:root[data-theme='light'] {
+  --sl-color-bg: #fff;
+  --sl-color-bg-nav: #fff;
+  --sl-color-bg-sidebar: #fff;
+  --sl-color-text: #343a40;
+  --sl-color-white: #212529;
+}
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #14392d;
+  --sl-color-accent: #63e6be;
+  --sl-color-accent-high: #96f2d7;
+}
+header.header { box-shadow: none; }
+.site-title { font-weight: 800; letter-spacing: -.045em; }
+.content-panel { border: 0; }
+h1#_top { font-size: clamp(2rem, 4vw, 2.85rem); line-height: 1.3; letter-spacing: -.045em; font-weight: 800; }
+.sl-markdown-content { font-size: 1.0625rem; line-height: 1.85; overflow-wrap: anywhere; }
+.sl-markdown-content h2 { font-size: 1.65rem; letter-spacing: -.035em; margin-top: 3rem; padding-bottom: .65rem; border-bottom: 1px solid var(--sl-color-gray-5); }
+.sl-markdown-content h3 { font-size: 1.25rem; letter-spacing: -.025em; margin-top: 2rem; }
+.sl-markdown-content p, .sl-markdown-content li { line-height: 1.85; }
+.sl-markdown-content img { display: block; max-width: 100%; height: auto; margin-inline: auto; border-radius: 6px; }
+.sl-markdown-content table { font-size: .95rem; }
+.sl-markdown-content blockquote { border-inline-start: 4px solid var(--sl-color-accent); padding: .7rem 1rem; background: var(--sl-color-accent-low); }
+.sidebar-content a { font-size: .88rem; }
+.sidebar-content a[aria-current='page'] { background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); font-weight: 700; }
+.note-panel { border: 1px solid var(--sl-color-gray-5); border-radius: 8px; padding: clamp(.8rem, 3vw, 1.5rem); margin-block: 1.75rem; background: var(--sl-color-bg); }
+.note-panel svg { display: block; width: 100%; height: auto; max-height: 370px; margin: 1rem auto; }
+.note-tag { display: inline-block; color: var(--sl-color-accent-high); font-size: .8rem; font-weight: 700; }
+.note-caption, .note-panel small { color: var(--sl-color-gray-3); font-size: .85rem; }
+.note-panel input { accent-color: var(--sl-color-accent); max-width: 100%; }
+.note-panel input[type=number] { display:block; width:100%; padding:.45rem; border:1px solid var(--sl-color-gray-4); border-radius:5px; background:var(--sl-color-bg); color:var(--sl-color-text); }
+.note-buttons { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0; }
+.note-buttons button { border:1px solid var(--sl-color-gray-4); border-radius:5px; padding:.45rem .85rem; background:transparent; color:var(--sl-color-text); cursor:pointer; }
+.note-buttons button[aria-pressed=true] { background:var(--sl-color-accent-low); color:var(--sl-color-accent-high); border-color:var(--sl-color-accent); font-weight:700; }
+.note-digit-buttons { display:grid; grid-template-columns:repeat(5,1fr); }
+.note-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:1rem; }
+.note-controls input { display:block; width:100%; }
+@media(max-width: 50rem) { .sl-markdown-content { font-size:1rem; } .sl-markdown-content h2 { font-size:1.45rem; } }
