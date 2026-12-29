@@ -9,7 +9,7 @@ export default defineConfig({
       title: 'Study Notes',
       description: '대학 전공 실습을 수업 순서대로 기록하는 학습 노트',
       locales: { root: { label: '한국어', lang: 'ko' } },
-      customCss: ['./src/styles/custom.css'],
+      customCss: ['./src/styles/fonts.css', './src/styles/design-tokens.css', './src/styles/custom.css'],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/Garam-Leee/study-notes' }],
       sidebar: [
         { label: '학습 기록', link: '/' },
