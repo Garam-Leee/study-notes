@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
+import LabPanel from './LabPanel';
 type Position = { row: number; col: number };
 const cols = [...'ABCDEFGHIJ'];
 const x = (col: number) => 53 + col * 23 + (col >= 5 ? 26 : 0);
 const y = (row: number) => 60 + row * 24;
 export default function Breadboard() {
   const [active, setActive] = useState<Position>({ row: 3, col: 1 });
-  return <div className="note-panel">
-    <span className="note-tag">인터랙티브 · 내부 연결 확인</span>
-    <svg viewBox="0 0 340 300" role="img" aria-label="브레드보드 구조와 내부 전기적 연결">
+  return <LabPanel title="브레드보드 연결 확인">
+    <div className="note-visual"><svg viewBox="0 0 340 300" role="img" aria-label="브레드보드 구조와 내부 전기적 연결">
       <rect x="8" y="8" width="324" height="280" rx="12" fill="#f1efe8" stroke="#ccc8bb" />
       <rect x="160" y="51" width="24" height="220" rx="4" fill="#d3d0c8"/>
       <line x1="20" y1="27" x2="320" y2="27" stroke="#d75858" strokeWidth="3" />
@@ -24,8 +24,8 @@ export default function Breadboard() {
             onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();setActive({row:r,col:i});}}}/>;
         })}
       </g>)}
-    </svg>
-    <p><strong>{cols[active.col]}{active.row+1}</strong>과 연결된 구멍: <strong>{active.col<5?'A~E':'F~J'} · {active.row+1}번 줄</strong></p>
+    </svg></div>
+    <p className="note-result" aria-live="polite"><strong>{cols[active.col]}{active.row+1}</strong>과 연결된 구멍: <strong>{active.col<5?'A~E':'F~J'} · {active.row+1}번 줄</strong></p>
     <small>중앙 홈 반대편 구멍과는 연결되지 않음. 전원 레일은 보드마다 분리되어 있을 수 있음.</small>
-  </div>;
+  </LabPanel>;
 }
