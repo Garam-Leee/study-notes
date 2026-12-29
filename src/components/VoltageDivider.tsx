@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 export default function VoltageDivider() {
   const [vin, setVin] = useState(10);
-  const [r1, setR1] = useState(1000);
-  const [r2, setR2] = useState(330);
+  const [r1, setR1] = useState(9960.7);
+  const [r2, setR2] = useState(325.53);
   const v1 = vin*r1/(r1+r2), v2=vin*r2/(r1+r2);
   return <div className="note-panel">
     <span className="note-tag">직렬회로 · 이론값 계산기</span>
@@ -25,8 +25,8 @@ export default function VoltageDivider() {
     </svg>
     <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(125px,1fr))',gap:12}}>
       <label>전원 (V)<input type="number" min="1" max="20" value={vin} onChange={e=>setVin(Math.min(20,Math.max(1,Number(e.target.value)||1)))}/></label>
-      <label>R1 (Ω)<input type="number" min="1" max="100000" value={r1} onChange={e=>setR1(Math.min(100000,Math.max(1,Number(e.target.value)||1)))}/></label>
-      <label>R2 (Ω)<input type="number" min="1" max="100000" value={r2} onChange={e=>setR2(Math.min(100000,Math.max(1,Number(e.target.value)||1)))}/></label>
+      <label>R1 (Ω)<input type="number" min="1" max="100000" step="any" value={r1} onChange={e=>setR1(Math.min(100000,Math.max(1,Number(e.target.value)||1)))}/></label>
+      <label>R2 (Ω)<input type="number" min="1" max="100000" step="any" value={r2} onChange={e=>setR2(Math.min(100000,Math.max(1,Number(e.target.value)||1)))}/></label>
     </div>
     <p><strong>전류: {(vin/(r1+r2)*1000).toFixed(3)} mA</strong> · V1 + V2 = {(v1+v2).toFixed(3)} V</p>
     <small>예제 입력값을 변경할 수 있습니다. 실제 측정 전압이 아니라 옴의 법칙으로 계산한 값입니다.</small>
