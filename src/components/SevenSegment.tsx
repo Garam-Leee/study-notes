@@ -8,7 +8,7 @@ export default function SevenSegment(){
  const lit=digits[digit];const need=lit.split('').map(s=>pins[s]).sort((a,b)=>a-b);
  return <LabPanel title="7세그먼트 핀 선택">
   <div className="note-buttons note-digit-buttons">{Array.from({length:10},(_,i)=><button type="button" key={i} aria-pressed={digit===i} onClick={()=>setDigit(i)}>{i}</button>)}</div>
-  <div className="note-visual"><svg viewBox="0 0 270 266" role="img" aria-label={'숫자 '+digit+'을 표시하는 7세그먼트 LED'}>
+  <div className="note-visual"><svg viewBox="0 -10 270 286" role="img" aria-label={'숫자 '+digit+'을 표시하는 7세그먼트 LED'}>
    <rect x="55" y="27" width="156" height="200" rx="9" fill="#20262a"/>
    {segments.map(([id,x,y,w,h])=><rect key={id} x={x} y={y} width={w} height={h} rx="5" fill={lit.includes(id)?'#ff4b47':'#4c565b'}/>)}
    <circle cx="195" cy="207" r="5" fill="#4c565b"/>
