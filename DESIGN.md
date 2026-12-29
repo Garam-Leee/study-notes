@@ -1,4 +1,4 @@
-# Study Notes 디자인 가이드 (v5)
+# Study Notes 디자인 가이드 (v5.1)
 
 `Garam-Leee/garam.dev` 커밋 `67a6743`의 디자인 시스템을 기준으로 한다. Tailwind 전용 토큰은 표준 CSS로 이식하고, Starlight와 React 실습 UI는 기존 구조를 유지한다.
 
@@ -17,7 +17,8 @@
 - `src/styles/design-tokens.css`: garam.dev 원본 토큰, Tailwind 별칭을 :root로 치환.
 - `src/styles/fonts.css`: Pretendard Variable 원본 배포 경로.
 - `src/styles/custom.css`: Study Notes 전용 의미 토큰과 Starlight/실습 UI 어댑터. 새로운 브랜드 색상이나 여백 하드코딩을 지양한다.
-- 과목·학기·주차 탐색은 기존 접이식 구조를 유지하며 현재 페이지는 블루 배경과 왼쪽 표시선으로 구분한다.
+- 과목·학기·주차 탐색은 기존 접이식 구조를 유지하며 현재 페이지는 낮은 채도의 블루 배경과 텍스트로 구분한다. 사이드바는 회색 표면, 그룹 구분선, 단일 들여쓰기만 사용하고 중첩 세로선은 제거한다.
+- 문서 하단 이전/다음 이동은 테두리·그림자 없는 텍스트 링크로 표시하고, 편집 링크는 보조 메타 정보로 배치한다.
 - 모든 실습 UI는 기존 `LabPanel`, `note-buttons`, `note-digit-buttons`, `note-controls`, `note-visual`을 재사용한다. MDX 자동 여백은 `not-content`로 차단한다.
 - 도식의 빨강·초록·노랑은 회로와 LED의 기능적 의미를 유지하므로 브랜드 색상과 구분한다.
 - 사진은 4:3 프레임과 object-fit:contain을 유지한다.
