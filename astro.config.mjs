@@ -12,12 +12,14 @@ export default defineConfig({
       customCss: ['./src/styles/custom.css'],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/Garam-Leee/study-notes' }],
       sidebar: [
-        { label: '시작하기', link: '/' },
+        { label: '학습 기록', link: '/' },
         { label: '2026 겨울학기', items: [
-          { label: '디지털공학및실습', link: '/2026-winter/digital-engineering/' },
-          { label: '1주차 · 기초 계측 및 회로', link: '/2026-winter/digital-engineering/week-01/' },
+          { label: '디지털공학및실습', items: [
+            { label: '과목 개요', link: '/2026-winter/digital-engineering/' },
+            { label: '1주차 · 기초 계측 및 회로', link: '/2026-winter/digital-engineering/week-01/' },
+          ] },
         ] },
-        { label: '부록', items: [{ label: '핵심 공식', link: '/reference/formulas/' }] },
+        { label: '참고 자료', items: [{ label: '핵심 공식', link: '/reference/formulas/' }] },
       ],
       editLink: { baseUrl: 'https://github.com/Garam-Leee/study-notes/edit/main/' },
     }),
