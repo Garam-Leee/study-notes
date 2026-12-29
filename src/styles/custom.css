@@ -274,12 +274,14 @@ h1#_top { font-size: clamp(var(--ds-font-32), 5vw, var(--ds-font-40)); line-heig
 
 /* End-of-note navigation: editorial text links instead of elevated cards. */
 .content-panel footer {
-  margin-block-start: var(--ds-layout-section-gap);
-  padding-block: var(--ds-space-24) var(--ds-space-32);
+  margin-block-start: var(--ds-space-48);
+  padding-block: var(--ds-space-16) var(--ds-space-24);
   border-block-start: 1px solid var(--note-line);
   gap: var(--ds-space-16);
 }
 .content-panel footer .meta {
+  order: 2;
+  margin-block: 0;
   font-size: var(--ds-font-13);
   color: var(--note-muted);
 }
@@ -297,6 +299,7 @@ h1#_top { font-size: clamp(var(--ds-font-32), 5vw, var(--ds-font-40)); line-heig
 }
 .content-panel footer .meta a svg { width: 14px; height: 14px; }
 .pagination-links {
+  order: 1;
   gap: var(--ds-space-16);
   margin: 0;
 }
