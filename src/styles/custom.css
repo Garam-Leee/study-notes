@@ -15,17 +15,22 @@
   --note-space-5: 24px;
   --note-space-6: 32px;
   --note-space-7: 48px;
+  --note-space-8: 56px;
+  --note-reading-width: 46rem;
+  --note-feed-width: 52rem;
   --note-radius-sm: 8px;
   --note-radius: 12px;
   --note-control: 44px;
-  --sl-content-width: 46rem;
+  --sl-content-width: var(--note-reading-width);
   --sl-sidebar-width: 15rem;
   --sl-font: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
   --sl-color-accent: var(--note-accent);
   --sl-color-accent-high: var(--note-accent);
   --sl-color-accent-low: var(--note-accent-soft);
 }
+:root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] {
+  color-scheme: dark;
   --note-bg: #151a1b;
   --note-surface: #202728;
   --note-text: #edf2f1;
@@ -52,8 +57,8 @@ h1#_top { font-size: clamp(1.875rem, 3.4vw, 2.5rem); line-height: 1.28; letter-s
 .sl-markdown-content h2:not(.not-content *), .sl-markdown-content h3:not(.not-content *) { color: var(--note-text); padding: 0; border: 0; margin: 0; letter-spacing: -.03em; font-weight: 700; }
 .sl-markdown-content h2:not(.not-content *) { font-size: 1.625rem; line-height: 1.35; }
 .sl-markdown-content h3:not(.not-content *) { font-size: 1.1875rem; line-height: 1.5; }
-.sl-markdown-content > .sl-heading-wrapper:has(h2) { margin-block: 56px 16px; padding-top: 24px; border-top: 1px solid var(--note-line); }
-.sl-markdown-content > .sl-heading-wrapper:has(h3) { margin-block: 32px 12px; }
+.sl-markdown-content > .sl-heading-wrapper:has(h2) { margin-block: var(--note-space-8) var(--note-space-4); padding-top: var(--note-space-5); border-top: 1px solid var(--note-line); }
+.sl-markdown-content > .sl-heading-wrapper:has(h3) { margin-block: var(--note-space-6) var(--note-space-3); }
 .sl-markdown-content > :is(p,ul,ol,table) { margin-block: 16px; }
 .sl-markdown-content :is(p,li):not(.not-content *) { line-height: 1.8; }
 .sl-markdown-content li:not(.not-content *) + li:not(.not-content *) { margin-block-start: 4px; }
@@ -67,6 +72,8 @@ h1#_top { font-size: clamp(1.875rem, 3.4vw, 2.5rem); line-height: 1.28; letter-s
 .note-summary { border-left: 3px solid var(--note-accent); padding: var(--note-space-4); background: var(--note-surface); border-radius: 0 var(--note-radius-sm) var(--note-radius-sm) 0; }
 
 /* All app UI roots use Starlight's not-content opt-out. Layout is explicit. */
+:where(.note-panel,.photo-grid,.photo-dialog,.study-feed), :where(.note-panel,.photo-grid,.photo-dialog,.study-feed) * { box-sizing: border-box; }
+:where(.note-panel,.photo-grid,.study-feed) { max-width: 100%; min-width: 0; }
 .not-content :is(button,input,select) { font: inherit; color: inherit; }
 .not-content :is(button,input,select,a,[tabindex]):focus-visible { outline: 2px solid var(--note-focus); outline-offset: 3px; }
 .not-content button { cursor: pointer; }
@@ -78,13 +85,13 @@ h1#_top { font-size: clamp(1.875rem, 3.4vw, 2.5rem); line-height: 1.28; letter-s
 .note-panel-title { font-weight: 700; font-size: .9375rem; line-height: 1.5; letter-spacing: -.02em; }
 .note-panel-header::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--note-accent); }
 .note-visual { display: grid; place-items: center; min-width: 0; background: var(--note-surface); border: 1px solid var(--note-line); border-radius: var(--note-radius-sm); padding: var(--note-space-4); }
-.note-panel svg { display: block; width: 100%; max-height: 280px; height: auto; margin: 0; }
+.note-panel svg { display: block; width: 100%; max-height: 280px; max-width: 100%; height: auto; margin: 0; }
 .note-panel :is(.note-result,p) { font-size: .9375rem; line-height: 1.65; font-variant-numeric: tabular-nums; }
 .note-panel .note-result { padding: var(--note-space-3) var(--note-space-4); background: var(--note-accent-soft); border-radius: var(--note-radius-sm); color: var(--note-text); }
 .note-panel small { display: block; font-size: .8125rem; line-height: 1.65; color: var(--note-muted); }
 .note-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); align-items: stretch; gap: var(--note-space-2); margin: 0; }
 .note-digit-buttons { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: var(--note-control); }
-.note-buttons > button { display: grid; place-items: center; width: 100%; height: var(--note-control); min-height: var(--note-control); margin: 0; padding: 0 8px; border: 1px solid var(--note-line); border-radius: var(--note-radius-sm); color: var(--note-text); background: var(--note-bg); font-weight: 500; font-size: .875rem; line-height: 1; }
+.note-buttons > button { display: grid; place-items: center; width: 100%; height: var(--note-control); min-height: var(--note-control); max-height: var(--note-control); margin-block: 0; margin-inline: 0; padding: 0 8px; border: 1px solid var(--note-line); border-radius: var(--note-radius-sm); color: var(--note-text); background: var(--note-bg); font-weight: 500; font-size: .875rem; line-height: 1; }
 .note-buttons > button:hover { border-color: var(--note-accent); }
 .note-buttons > button[aria-pressed="true"] { background: var(--note-accent-soft); border-color: var(--note-accent); color: var(--note-accent); font-weight: 700; }
 .note-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: var(--note-space-3); margin: 0; }
@@ -104,7 +111,7 @@ h1#_top { font-size: clamp(1.875rem, 3.4vw, 2.5rem); line-height: 1.28; letter-s
 .photo-dialog button { display: block; margin: 0 0 12px auto; padding: 6px 12px; background: transparent; color: white; border: 1px solid #aab2b6; border-radius: var(--note-radius-sm); }
 .photo-dialog p { margin: 12px 0 0; color: white; font-size: .875rem; }
 
-.study-feed { width: 100%; max-width: 52rem; margin: 0 auto; color: var(--note-text); }
+.study-feed { width: 100%; max-width: var(--note-feed-width); margin: 0 auto; color: var(--note-text); }
 .study-feed :is(h2,p,input,select,button) { margin: 0; }
 .feed-intro { font-size: 1.0625rem; line-height: 1.65; color: var(--note-muted); }
 .feed-toolbar { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: var(--note-space-3); margin: var(--note-space-6) 0 var(--note-space-4); }
@@ -119,7 +126,9 @@ h1#_top { font-size: clamp(1.875rem, 3.4vw, 2.5rem); line-height: 1.28; letter-s
 .feed-copy { display: grid; gap: var(--note-space-2); min-width: 0; }
 .feed-post h2 { font-size: 1.375rem; line-height: 1.4; letter-spacing: -.03em; }
 .feed-post h2 a { color: var(--note-text); text-decoration: none; }
-.feed-post h2 a:hover { color: var(--note-accent); }
+.feed-post h2 a:hover { color: var(--note-accent); text-decoration: underline; text-underline-offset: 3px; }
+.feed-cover:hover { border-color: var(--note-accent); }
+.photo-grid button:hover { border-color: var(--note-accent); }
 .feed-post p { line-height: 1.65; font-size: .9375rem; }
 .feed-post .feed-meta { color: var(--note-muted); font-size: .8125rem; }
 .feed-tags { display: flex; gap: var(--note-space-2); flex-wrap: wrap; }
@@ -136,8 +145,16 @@ h1#_top { font-size: clamp(1.875rem, 3.4vw, 2.5rem); line-height: 1.28; letter-s
   .feed-post { grid-template-columns: 1fr; gap: var(--note-space-4); }
   .feed-toolbar { grid-template-columns: minmax(0, 1fr) auto; }
 }
+@media (max-width: 420px) {
+  .feed-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .feed-toolbar select { width: 100%; }
+  .photo-grid { grid-template-columns: minmax(0, 1fr); }
+  .note-controls { grid-template-columns: minmax(0, 1fr); }
+  .note-buttons > button { padding-inline: 4px; }
+  .sl-markdown-content :is(th,td):not(.not-content *) { padding: 8px 10px; }
+}
 
 /* The blog's title, feed and footer share one reading column. */
-body:has(.study-feed) h1#_top { width: 100%; max-width: 52rem; margin-inline: auto; }
+body:has(.study-feed) h1#_top { width: 100%; max-width: var(--note-feed-width); margin-inline: auto; }
 body:has(.study-feed) .pagination-links { display: none; }
-body:has(.study-feed) .content-panel footer { width: 100%; max-width: 52rem; margin-inline: auto; }
+body:has(.study-feed) .content-panel footer { width: 100%; max-width: var(--note-feed-width); margin-inline: auto; }
